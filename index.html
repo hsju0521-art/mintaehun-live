@@ -257,7 +257,7 @@ body.narrow{background:#fff}body.narrow.dark{background:#0C1412}
 /* ================= 설정 ================= */
 const CONFIG = {
   LIVE_START: '2026-12-11T19:30:00+09:00',   // 라이브 시작 시각
-  SUBMIT_URL: '',                            // 신청 데이터를 받을 주소 (구글 Apps Script 웹앱 등). 비우면 전송 안 함
+  SUBMIT_URL: 'https://script.google.com/macros/s/AKfycby-2GnMsQF0bfe4h7MnyZDQXa5mBkM0niJMOzSRFLr20LZR5yUjk0le7-3ywtrRtls5DQ/exec',                            // 신청 데이터를 받을 주소 (구글 Apps Script 웹앱 등). 비우면 전송 안 함
   SHARE_URL: '',                             // 공유용 링크. 비우면 현재 페이지 주소
 };
 
@@ -454,7 +454,7 @@ $('#signup').addEventListener('submit', async e=>{
   sb.disabled=true; sb.textContent='신청하는 중...';
   const p=new URLSearchParams(location.search);
   const data = { name:nm.value.trim(), phone:ph.value, q1:ans.q1, q2:ans.q2, q3:ans.q3.join(', '),
-    utm_source:p.get('utm_source')||'', utm_campaign:p.get('utm_campaign')||'', submittedAt:new Date().toISOString() };
+    utm_source:p.get('utm_source')||'', utm_medium:p.get('utm_medium')||'', utm_campaign:p.get('utm_campaign')||'', utm_content:p.get('utm_content')||'', utm_term:p.get('utm_term')||'', referrer:document.referrer||'', submittedAt:new Date().toISOString() };
   if (CONFIG.SUBMIT_URL){
     try { await fetch(CONFIG.SUBMIT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data) }); }
     catch(err){ console.warn('전송 실패', err); }
